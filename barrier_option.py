@@ -4,7 +4,7 @@ import math
 from scipy.stats.distributions import norm
 import random
 import numpy as np
-
+import time
 
 def bsm_barrier_option(k, s, h, t, r, sig, rebate, payoff, n, oi):
     # ================================================================================================
@@ -143,6 +143,45 @@ def mc_barrier_option(s0, t, r, k, sig, m, n, h, rebate, towards, w, x):
 
     return value
 
+
+def mc_barrier_option2(s0, t, r, k, sig, rebate, n_path, c_or_p, in_or_out, barrier):
+    """
+    Parameters:
+    s0 = initial stock price
+    t = t/T = time to maturity
+    r = risk-less short rate
+    k = strike price
+    sig = volatility of stock value
+    n_path = the number of simulation
+    c_or_p: 1=call； -1=put
+    in_or_out: 1=in； -1=out
+    barrier: 1=up； -1=down
+    rebate = 退款
+    """
+    dt = 0.01  # length of time interval
+    
+    
+
+
+if __name__ == "__main__":
+    s0= 434
+    K= 440
+    T = 30/365
+    r = 0.03
+    sig = 0.5
+    h=450
+    rebate = 0
+    pay_off = "out"  # "in" or "out"
+    n = -1
+    oi= 1
+    t0= time.perf_counter()
+    analytical_solution = bsm_barrier_option(K, s0, h, T, r, sig, rebate, pay_off, n, oi)
+    arithmetic_solution = mc_barrier_option(s0, T, r, K, sig, 100, 100000, h, rebate, 1, 1, n)
+
+    t1= time.perf_counter()
+    print("time used: ", t1-t0)
+    print("analytical_solution = ", analytical_solution)
+    print("arithmetic_solution = ", arithmetic_solution)
 
 '''
 trial:
