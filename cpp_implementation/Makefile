@@ -10,7 +10,7 @@ LIBS = -lm
 # Source files
 UTIL_SOURCES = option_utils.cpp
 BARRIER_SOURCES = barrier_options.cpp barrier_greeks.cpp
-LOOKBACK_SOURCES = lookback_options.cpp lookback_greeks.cpp
+LOOKBACK_SOURCES = lookback_options.cpp lookback_greeks.cpp lookback_fdm.cpp
 ASIAN_SOURCES = asian_options.cpp asian_greeks.cpp
 MAIN_SOURCE = main.cpp
 
@@ -22,7 +22,7 @@ OBJECTS = $(SOURCES:.cpp=.o)
 
 # Header files
 HEADERS = option_utils.hpp barrier_options.hpp barrier_greeks.hpp \
-          lookback_options.hpp lookback_greeks.hpp \
+          lookback_options.hpp lookback_greeks.hpp lookback_fdm.hpp \
           asian_options.hpp asian_greeks.hpp
 
 # Target executable
@@ -105,6 +105,13 @@ test: $(TARGET)
 	@echo "Running test suite..."
 	./$(TARGET)
 
+# Test lookback finite difference method
+test-lookback-fdm: lookback_fdm.o option_utils.o test_lookback_fdm.cpp
+	@echo "Building and running lookback FDM test..."
+	$(CXX) $(CXXFLAGS) $(INCLUDES) lookback_fdm.o option_utils.o test_lookback_fdm.cpp -o test_lookback_fdm $(LIBS)
+	./test_lookback_fdm
+	@echo "Lookback FDM test completed!"
+
 # Run tests with timing
 test-time: $(TARGET)
 	@echo "Running timed test suite..."
@@ -150,6 +157,7 @@ help:
 	@echo "  benchmark   - Build optimized for benchmarking"
 	@echo "  test        - Run test suite"
 	@echo "  test-time   - Run timed test suite"
+	@echo "  test-lookback-fdm - Test lookback finite difference method"
 	@echo "  memcheck    - Run memory check with valgrind"
 	@echo "  format      - Format code with clang-format"
 	@echo "  docs        - Generate documentation"
@@ -163,7 +171,7 @@ help:
 
 # Phony targets
 .PHONY: all debug release library shared perf perf-opt clean install uninstall \
-        test test-time memcheck format docs benchmark help deps
+        test test-time test-lookback-fdm memcheck format docs benchmark help deps
 
 # Print compilation info
 info:

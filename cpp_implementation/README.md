@@ -18,6 +18,7 @@ This directory contains a complete C++ implementation of the Python option prici
 #### Lookback Options  
 - **`lookback_options.hpp/cpp`** - Monte Carlo and closed-form pricing
 - **`lookback_greeks.hpp/cpp`** - Greeks calculation with multiple methods
+- **`lookback_fdm.hpp/cpp`** - Finite difference method (Crank-Nicolson)
 
 #### Asian Options
 - **`asian_options.hpp/cpp`** - Monte Carlo and closed-form pricing (geometric)
@@ -60,7 +61,12 @@ This directory contains a complete C++ implementation of the Python option prici
    - Reliable fallback method
    - Good for validation
 
-4. **Closed-Form Solutions** (where available)
+4. **Finite Difference Methods**
+   - Crank-Nicolson scheme for PDE solving
+   - Tridiagonal matrix solver (Thomas algorithm)
+   - Grid-based pricing for lookback options
+
+5. **Closed-Form Solutions** (where available)
    - Analytical Greeks for geometric Asian options
    - Provides benchmark for Monte Carlo accuracy
 
@@ -83,6 +89,7 @@ make shared       # Build shared library (.so)
 ```bash
 make test         # Run test suite
 make test-time    # Run with timing information
+make test-lookback-fdm # Test lookback finite difference method
 make memcheck     # Memory leak checking (requires valgrind)
 ```
 
